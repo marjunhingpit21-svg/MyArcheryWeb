@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meet the certified archery instructors at My Archery Classes — Jane Moreno, Carlos Webb, and Dana Kim. View bios, specialties, and book a lesson." />
+  <title>Our Instructors | My Archery Classes</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏹</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--brown-dark) 100%);
+      padding: 9rem 0 4rem; position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px);
+    }
+    .page-hero-inner { position: relative; z-index: 1; }
+    .page-hero h1 { color: var(--white); margin-bottom: .75rem; }
+    .page-hero p  { color: rgba(255,255,255,.7); font-size: 1.05rem; max-width: 560px; }
+    .breadcrumb { display:flex;align-items:center;gap:.5rem;font-family:var(--font-heading);font-size:.78rem;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:1.25rem; }
+    .breadcrumb a { color:var(--gold); }
+
+    /* Instructor full profile */
+    .instructors-page { padding: 5rem 0; }
+    .instructor-profile {
+      display: grid; grid-template-columns: 340px 1fr; gap: 4rem;
+      align-items: start; margin-bottom: 5rem; padding-bottom: 5rem;
+      border-bottom: 2px solid var(--cream-dark);
+    }
+    .instructor-profile:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .instructor-profile.reverse { direction: rtl; }
+    .instructor-profile.reverse > * { direction: ltr; }
+
+    .profile-card {
+      background: var(--white); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md); overflow: hidden; text-align: center;
+      position: sticky; top: 100px;
+    }
+    .profile-card-top {
+      background: linear-gradient(135deg, var(--brown-dark), var(--green-dark));
+      padding: 2.5rem 2rem 1rem;
+    }
+    .profile-photo-circle {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--brown));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading); font-size: 3rem; font-weight: 800;
+      color: var(--white); margin: 0 auto 1rem;
+      border: 5px solid rgba(255,255,255,0.15);
+      /* In production: use <img> with object-fit:cover */
+    }
+    .profile-card-top h3 { color: var(--white); font-size: 1.4rem; margin-bottom: .25rem; }
+    .profile-role {
+      font-family: var(--font-heading); font-size: .75rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .profile-card-body { padding: 1.5rem 1.75rem 2rem; }
+    .profile-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .profile-stat {
+      padding: .75rem; background: var(--gray-light); border-radius: var(--radius-md);
+    }
+    .profile-stat strong {
+      display: block; font-family: var(--font-heading); font-size: 1.4rem;
+      font-weight: 800; color: var(--green);
+    }
+    .profile-stat span { font-size: .72rem; color: var(--gray-text); }
+    .profile-avail {
+      text-align: left; padding: 1rem; background: rgba(34,139,34,.06);
+      border-radius: var(--radius-md); margin-bottom: 1.5rem;
+      border-left: 3px solid var(--green);
+    }
+    .profile-avail strong {
+      display: block; font-family: var(--font-heading); font-size: .72rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--green); margin-bottom: .4rem;
+    }
+    .profile-avail p { font-size: .84rem; color: var(--text-body); margin: 0; }
+    .profile-card .btn { width: 100%; justify-content: center; margin-bottom: .6rem; }
+
+    /* Bio / detail side */
+    .bio-section {}
+    .bio-section .section-label { margin-bottom: .5rem; }
+    .bio-section h2 { font-size: 2rem; margin-bottom: .5rem; }
+    .bio-lead { font-size: 1.05rem; color: var(--text-body); margin-bottom: 1.75rem; line-height: 1.8; }
+    .bio-body { font-size: .95rem; color: var(--gray-text); line-height: 1.8; margin-bottom: 2rem; }
+
+    .cred-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;
+    }
+    .cred-item {
+      display: flex; align-items: flex-start; gap: .75rem;
+      padding: 1rem; background: var(--white); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .cred-item i { color: var(--gold); font-size: 1rem; margin-top: 2px; width: 18px; flex-shrink: 0; }
+    .cred-item strong { display: block; font-size: .88rem; color: var(--text-dark); margin-bottom: 2px; }
+    .cred-item span { font-size: .8rem; color: var(--gray-text); }
+
+    .spec-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+    .spec-tag {
+      font-family: var(--font-heading); font-size: .72rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: .35rem .9rem; border-radius: var(--radius-full);
+      background: rgba(34,139,34,.08); color: var(--green-dark);
+      border: 1px solid rgba(34,139,34,.2);
+    }
+
+    blockquote.instructor-quote {
+      margin: 0 0 2rem; padding: 1.5rem 1.75rem;
+      background: var(--cream); border-radius: var(--radius-lg);
+      border-left: 4px solid var(--gold); position: relative;
+    }
+    blockquote.instructor-quote::before {
+      content: '\201C'; font-family: Georgia,serif; font-size: 5rem;
+      color: var(--cream-dark); position: absolute; top: -.5rem; right: 1.25rem;
+      line-height: 1;
+    }
+    blockquote.instructor-quote p { font-style: italic; font-size: 1rem; color: var(--text-dark); margin: 0 0 .75rem; }
+    blockquote.instructor-quote footer { font-family: var(--font-heading); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--green); }
+
+    /* USAA badge strip */
+    .cert-strip {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      padding: 1.25rem 1.5rem; background: var(--brown-dark);
+      border-radius: var(--radius-md); margin-bottom: 2rem;
+    }
+    .cert-strip i { color: var(--gold); font-size: 1.4rem; }
+    .cert-strip span { font-size: .88rem; color: rgba(255,255,255,.8); }
+    .cert-strip strong { color: var(--white); }
+
+    /* Team CTA */
+    .team-cta {
+      background: linear-gradient(135deg, var(--green-dark), var(--brown-dark));
+      padding: 5rem 0; text-align: center;
+    }
+    .team-cta h2 { color: var(--white); margin-bottom: 1rem; }
+    .team-cta p  { color: rgba(255,255,255,.7); max-width: 520px; margin: 0 auto 2rem; }
+    .team-cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .instructor-profile { grid-template-columns: 1fr; gap: 2rem; }
+      .instructor-profile.reverse { direction: ltr; }
+      .profile-card { position: static; }
+      .cred-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="site-header" class="scrolled">
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="index.html" class="nav-logo" aria-label="My Archery Classes home">
+        <div class="nav-logo-icon" aria-hidden="true">🏹</div>
+        <div class="nav-logo-text">My Archery Classes<span>Est. 2005 · Tacoma, WA</span></div>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="instructors.html" class="active" aria-current="page">Instructors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="nav-cta">Book a Lesson</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="page-hero" role="banner">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">Instructors</span>
+        </nav>
+        <h1>Meet Our Instructors</h1>
+        <p>Certified, passionate, and deeply experienced — each instructor brings a unique specialty and teaching style to help you grow as an archer.</p>
+      </div>
+    </div>
+
+    <section class="instructors-page" aria-label="Instructor profiles">
+      <div class="container">
+
+        <!-- ===== JANE MORENO ===== -->
+        <article class="instructor-profile" id="jane" aria-labelledby="jane-heading">
+
+          <aside class="profile-card">
+            <div class="profile-card-top">
+              <div class="profile-photo-circle" aria-label="Photo of Jane Moreno" role="img">JM</div>
+              <h3 id="jane-heading">Jane Moreno</h3>
+              <p class="profile-role">Head Instructor &amp; Director</p>
+            </div>
+            <div class="profile-card-body">
+              <div class="profile-stats">
+                <div class="profile-stat"><strong>15</strong><span>Years Teaching</span></div>
+                <div class="profile-stat"><strong>300+</strong><span>Students</span></div>
+                <div class="profile-stat"><strong>L3</strong><span>USAA Certified</span></div>
+                <div class="profile-stat"><strong>2018</strong><span>State Champion</span></div>
+              </div>
+              <div class="profile-avail">
+                <strong>Availability</strong>
+                <p>Mon / Wed / Fri — afternoons<br>Saturday — mornings</p>
+              </div>
+              <a href="contact.html?instructor=jane" class="btn btn-primary"><i class="fa-solid fa-calendar" aria-hidden="true"></i> Book with Jane</a>
+              <a href="contact.html" class="btn btn-outline-dark">Ask Jane a Question</a>
+            </div>
+          </aside>
+
+          <div class="bio-section">
+            <span class="section-label" aria-hidden="true">Head Instructor</span>
+            <h2>Jane Moreno</h2>
+
+            <p class="bio-lead">
+              Jane has been teaching archery since 2009 and has helped hundreds of students — from curious beginners to national competitors — develop a lifelong relationship with the sport.
+            </p>
+
+            <div class="cert-strip">
+              <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+              <span>USAA <strong>Level 3 Certified</strong> · 2018 Washington State Recurve Champion · National team qualifier 2019</span>
+            </div>
+
+            <p class="bio-body">
+              A competitive recurve archer since her teens, Jane went on to earn her USAA Level 3 coaching certification in 2014 — the highest level of coaching accreditation in the USA. Her background in competitive shooting means she understands every stage of an archer's development, from the very first arrow to tournament preparation.
+              <br><br>
+              Jane's teaching philosophy centers on building a solid technical foundation before adding intensity. She's known for her calm, methodical approach, her eye for form errors, and her ability to explain complex biomechanical concepts in plain language. Students frequently describe her sessions as both challenging and deeply encouraging.
+            </p>
+
+            <blockquote class="instructor-quote">
+              <p>The bow is the most honest feedback tool you'll ever hold. It shows you exactly where your mind is. My job is to help you get your mind and your body working together.</p>
+              <footer>— Jane Moreno</footer>
+            </blockquote>
+
+            <h3 style="margin-bottom:1rem;">Credentials &amp; Achievements</h3>
+            <div class="cred-grid">
+              <div class="cred-item">
+                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                <div><strong>USAA Level 3 Coach</strong><span>Highest USA Archery coaching certification</span></div>
+              </div>
+              <div class="cred-item">
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                <div><strong>2018 State Champion</strong><span>Washington State Recurve Open division</span></div>
+              </div>
+              <div class="cred-item">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <div><strong>Sports Science Degree</strong><span>University of Washington, 2008</span></div>
+              </div>
+              <div class="cred-item">
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <div><strong>300+ Students Coached</strong><span>Across all ages and ability levels</span></div>
+              </div>
+            </div>
+
+            <h3 style="margin-bottom:1rem;">Specialties</h3>
+            <ul class="spec-tags" aria-label="Jane's specialties">
+              <li class="spec-tag">Olympic Recurve</li>
+              <li class="spec-tag">Beginner Fundamentals</li>
+              <li class="spec-tag">Competition Prep</li>
+              <li class="spec-tag">Form Correction</li>
+              <li class="spec-tag">Mental Game Coaching</li>
+              <li class="spec-tag">Video Analysis</li>
+            </ul>
+
+            <a href="classes.html#group" class="btn btn-outline-dark" style="margin-right:1rem;">
+              <i class="fa-solid fa-list" aria-hidden="true"></i> View Jane's Classes
+            </a>
+            <a href="contact.html" class="btn btn-primary">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i> Book a Lesson
+            </a>
+          </div>
+
+        </article>
+
+        <!-- ===== CARLOS WEBB ===== -->
+        <article class="instructor-profile reverse" id="carlos" aria-labelledby="carlos-heading">
+
+          <aside class="profile-card">
+            <div class="profile-card-top" style="background:linear-gradient(135deg,var(--green-dark),var(--green));">
+              <div class="profile-photo-circle" aria-label="Photo of Carlos Webb" role="img">CW</div>
+              <h3 id="carlos-heading">Carlos Webb</h3>
+              <p class="profile-role">Youth &amp; Family Specialist</p>
+            </div>
+            <div class="profile-card-body">
+              <div class="profile-stats">
+                <div class="profile-stat"><strong>8</strong><span>Years Teaching</span></div>
+                <div class="profile-stat"><strong>150+</strong><span>Youth Students</span></div>
+                <div class="profile-stat"><strong>L2</strong><span>USAA Certified</span></div>
+                <div class="profile-stat"><strong>5</strong><span>Stars Avg Rating</span></div>
+              </div>
+              <div class="profile-avail">
+                <strong>Availability</strong>
+                <p>Tuesday / Thursday — afternoons<br>Saturday — afternoons</p>
+              </div>
+              <a href="contact.html?instructor=carlos" class="btn btn-primary"><i class="fa-solid fa-calendar" aria-hidden="true"></i> Book with Carlos</a>
+              <a href="contact.html" class="btn btn-outline-dark">Ask Carlos a Question</a>
+            </div>
+          </aside>
+
+          <div class="bio-section">
+            <span class="section-label" aria-hidden="true">Youth &amp; Family</span>
+            <h2>Carlos Webb</h2>
+
+            <p class="bio-lead">
+              Carlos is our youth specialist — a certified archery coach with 8 years of experience and a background in school PE instruction that gives him a rare ability to connect with young archers.
+            </p>
+
+            <div class="cert-strip">
+              <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+              <span>USAA <strong>Level 2 Certified</strong> · Certified Adaptive Archery Instructor · Former School PE Teacher (5 yrs)</span>
+            </div>
+
+            <p class="bio-body">
+              Before joining My Archery Classes full-time in 2017, Carlos spent five years teaching physical education at a Tacoma middle school, where he first introduced an after-school archery club that grew to 40+ students. That experience shaped everything about how he coaches: prioritizing fun, safety, and genuine confidence-building alongside technical skill.
+              <br><br>
+              Carlos is also one of the Pacific Northwest's few certified adaptive archery instructors — trained to work with students who have physical disabilities or learning differences. He has helped students with cerebral palsy, limb differences, and autism spectrum conditions discover archery as a truly accessible sport.
+            </p>
+
+            <blockquote class="instructor-quote">
+              <p>Every kid I've ever worked with can do this. It's just about finding the right entry point. Once they hit that first bullseye — the look on their face — that's why I do this.</p>
+              <footer>— Carlos Webb</footer>
+            </blockquote>
+
+            <h3 style="margin-bottom:1rem;">Credentials &amp; Achievements</h3>
+            <div class="cred-grid">
+              <div class="cred-item">
+                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                <div><strong>USAA Level 2 Coach</strong><span>USA Archery certified instructor</span></div>
+              </div>
+              <div class="cred-item">
+                <i class="fa-solid fa-wheelchair" aria-hidden="true"></i>
+                <div><strong>Adaptive Archery Cert.</strong><span>Certified adaptive archery instructor</span></div>
+              </div>
+              <div class="cred-item">
+                <i class="fa-solid fa-school" aria-hidden="true"></i>
+                <div><strong>Education Background</strong><span>5 years as certified PE teacher</span></div>
+              </div>
+              <div class="cred-item">
+                <i class="fa-solid fa-child" aria-hidden="true"></i>
+                <div><strong>150+ Youth Coached</strong><span>Specialists in ages 5–16</span></div>
+              </div>
+            </div>
+
+            <h3 style="margin-bottom:1rem;">Specialties</h3>
+            <ul class="spec-tags" aria-label="Carlos's specialties">
+              <li class="spec-tag">Youth Ages 5–14</li>
+              <li class="spec-tag">Family Sessions</li>
+              <li class="spec-tag">Adaptive Archery</li>
+              <li class="spec-tag">Beginner Fundamentals</li>
+              <li class="spec-tag">Safety Training</li>
+              <li class="spec-tag">Birthday Parties</li>
+            </ul>
+
+            <a href="classes.html#youth" class="btn btn-outline-dark" style="margin-right:1rem;">
+              <i class="fa-solid fa-list" aria-hidden="true"></i> View Youth Programs
+            </a>
+            <a href="contact.html" class="btn btn-primary">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i> Book a Lesson
+            </a>
+          </div>
+
+        </article>
+
+        <!-- ===== DANA KIM ===== -->
+        <article class="instructor-profile" id="dana" aria-labelledby="dana-heading">
+
+          <aside class="profile-card">
+            <div class="profile-card-top" style="background:linear-gradient(135deg,var(--brown),var(--brown-dark));">
+              <div class="profile-photo-circle" aria-label="Photo of Dana Kim" role="img">DK</div>
+              <h3 id="dana-heading">Dana Kim</h3>
+              <p class="profile-role">Bowhunting &amp; Advanced Instructor</p>
+            </div>
+            <div class="profile-card-body">
+              <div class="profile-stats">
+                <div class="profile-stat"><strong>12</strong><span>Years Teaching</span></div>
+                <div class="profile-stat"><strong>200+</strong><span>Students</span></div>
+                <div class="profile-stat"><strong>L3</strong><span>USAA Certified</span></div>
+                <div class="profile-stat"><strong>2×</strong><span>State Champion</span></div>
+              </div>
+              <div class="profile-avail">
+                <strong>Availability</strong>
+                <p>Mon / Wed — evenings<br>Sunday — mornings</p>
+              </div>
+              <a href="contact.html?instructor=dana" class="btn btn-primary"><i class="fa-solid fa-calendar" aria-hidden="true"></i> Book with Dana</a>
+              <a href="contact.html" class="btn btn-outline-dark">Ask Dana a Question</a>
+            </div>
+          </aside>
+
+          <div class="bio-section">
+            <span class="section-label" aria-hidden="true">Advanced &amp; Bowhunting</span>
+            <h2>Dana Kim</h2>
+
+            <p class="bio-lead">
+              Dana is a two-time state bowhunting champion and one of the Pacific Northwest's most respected field archery coaches — bringing 12 years of competitive and instructional experience to every lesson.
+            </p>
+
+            <div class="cert-strip">
+              <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+              <span>USAA <strong>Level 3 Certified</strong> · WA State Bowhunting Champion 2020 &amp; 2022 · Bowhunter Education Instructor</span>
+            </div>
+
+            <p class="bio-body">
+              Dana discovered archery through bowhunting and fell in love with the precision and patience the discipline demands. After competing in field archery circuits across the Pacific Northwest and winning back-to-back state bowhunting titles, she turned her attention to teaching — combining deep technical knowledge of equipment, trajectory, and shot execution with a genuine passion for ethical hunting practices.
+              <br><br>
+              Students who work with Dana learn far more than how to shoot accurately at distance — they learn how to read conditions, choose and tune equipment, and approach every shot with intention. She's the go-to instructor for experienced archers who want to push their limits and for hunters preparing for their first season.
+            </p>
+
+            <blockquote class="instructor-quote">
+              <p>Accuracy at distance is just the beginning. Real skill is knowing your limits, respecting the animal, and making the shot count. That's what I teach — not just archery, but integrity in the field.</p>
+              <footer>— Dana Kim</footer>
+            </blockquote>
+
+            <h3 style="margin-bottom:1rem;">Credentials &amp; Achievements</h3>
+            <div class="cred-grid">
+              <div class="cred-item">
+                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                <div><strong>USAA Level 3 Coach</strong><span>Highest USA Archery certification level</span></div>
+              </div>
+              <div class="cred-item">
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                <div><strong>2× State Bowhunting Champion</strong><span>Washington State — 2020 &amp; 2022</span></div>
+              </div>
+              <div class="cred-item">
+                <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+                <div><strong>Bowhunter Ed. Instructor</strong><span>Certified to teach hunter education</span></div>
+              </div>
+              <div class="cred-item">
+                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+                <div><strong>Equipment Specialist</strong><span>Expert in bow fitting and tuning</span></div>
+              </div>
+            </div>
+
+            <h3 style="margin-bottom:1rem;">Specialties</h3>
+            <ul class="spec-tags" aria-label="Dana's specialties">
+              <li class="spec-tag">Bowhunting</li>
+              <li class="spec-tag">Field Archery</li>
+              <li class="spec-tag">Advanced Form</li>
+              <li class="spec-tag">Long-Distance Shooting</li>
+              <li class="spec-tag">Equipment Selection</li>
+              <li class="spec-tag">Bow Tuning</li>
+            </ul>
+
+            <a href="classes.html#group" class="btn btn-outline-dark" style="margin-right:1rem;">
+              <i class="fa-solid fa-list" aria-hidden="true"></i> View Dana's Classes
+            </a>
+            <a href="contact.html" class="btn btn-primary">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i> Book a Lesson
+            </a>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TEAM CTA -->
+    <section class="team-cta" aria-labelledby="team-cta-heading">
+      <div class="container">
+        <h2 id="team-cta-heading">Not Sure Which Instructor Is Right for You?</h2>
+        <p>Tell us about your goals and experience level — we'll match you with the perfect instructor for your first session.</p>
+        <div class="team-cta-btns">
+          <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Get Matched</a>
+          <a href="classes.html" class="btn btn-outline"><i class="fa-solid fa-list" aria-hidden="true"></i> Browse Classes</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:.75rem;">
+            <div class="nav-logo-icon" aria-hidden="true">🏹</div>
+            <div class="nav-logo-text">My Archery Classes<span>Est. 2005 · Tacoma, WA</span></div>
+          </a>
+          <p>Tacoma's home for archery education — from beginner to champion.</p>
+          <ul class="footer-social" role="list">
+            <li><a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+            <li><a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <nav aria-label="Quick links"><div class="footer-col"><h4>Quick Links</h4><ul class="footer-links" role="list"><li><a href="index.html">Home</a></li><li><a href="classes.html">Classes</a></li><li><a href="instructors.html">Instructors</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div></nav>
+        <nav aria-label="Instructors"><div class="footer-col"><h4>Our Instructors</h4><ul class="footer-links" role="list"><li><a href="#jane">Jane Moreno</a></li><li><a href="#carlos">Carlos Webb</a></li><li><a href="#dana">Dana Kim</a></li></ul></div></nav>
+        <div class="footer-col"><h4>Visit Us</h4><ul class="footer-links" role="list"><li style="color:rgba(255,255,255,.6);font-size:.88rem;">123 Range Road<br>Tacoma, WA 98401</li><li><a href="tel:+12535550198"><i class="fa-solid fa-phone" style="width:14px;color:var(--gold);margin-right:6px;" aria-hidden="true"></i>(253) 555-0198</a></li><li><a href="mailto:info@myarcheryclasses.com"><i class="fa-solid fa-envelope" style="width:14px;color:var(--gold);margin-right:6px;" aria-hidden="true"></i>info@myarcheryclasses.com</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 My Archery Classes. All rights reserved.</p>
+        <div style="display:flex;gap:1.5rem;"><a href="#">Privacy Policy</a><a href="#">Accessibility</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }));
+  </script>
+</body>
+</html>     

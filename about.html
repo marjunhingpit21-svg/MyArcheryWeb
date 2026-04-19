@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn about My Archery Classes — founded in 2005 in Tacoma, WA. Our story, mission, facility, and the values that guide our teaching." />
+  <title>About Us | My Archery Classes</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏹</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(150deg, var(--brown-dark) 0%, var(--green-dark) 60%, var(--brown) 100%);
+      padding: 9rem 0 4rem; position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px);
+    }
+    .page-hero-inner { position: relative; z-index: 1; }
+    .page-hero h1 { color: var(--white); margin-bottom: .75rem; }
+    .page-hero p  { color: rgba(255,255,255,.7); font-size: 1.05rem; max-width: 560px; }
+    .breadcrumb { display:flex;align-items:center;gap:.5rem;font-family:var(--font-heading);font-size:.78rem;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:1.25rem; }
+    .breadcrumb a { color:var(--gold); }
+
+    /* Origin story */
+    .origin-section { padding: 6rem 0; }
+    .origin-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .origin-photo {
+      position: relative;
+    }
+    .origin-photo-main {
+      width: 100%; height: 380px;
+      background: linear-gradient(135deg, var(--brown-dark), var(--green-dark));
+      border-radius: var(--radius-xl); display: flex; align-items: center;
+      justify-content: center; font-size: 5rem; color: rgba(255,255,255,.15);
+      position: relative; overflow: hidden;
+    }
+    .origin-photo-main::after {
+      content: '🏹'; font-size: 8rem; position: absolute; opacity: .08;
+      right: -1rem; bottom: -1rem;
+    }
+    .origin-year-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: 100px; height: 100px; border-radius: 50%;
+      background: var(--gold); display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .origin-year-badge strong {
+      font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800;
+      color: var(--brown-dark); line-height: 1;
+    }
+    .origin-year-badge span { font-family: var(--font-heading); font-size: .62rem; font-weight: 700; color: var(--brown); letter-spacing: .08em; text-transform: uppercase; }
+
+    .origin-text {}
+    .origin-text h2 { margin-bottom: 1.25rem; }
+    .origin-text p { color: var(--gray-text); margin-bottom: 1.25rem; line-height: 1.8; }
+    .origin-text p:last-of-type { margin-bottom: 2rem; }
+
+    /* Mission / Values */
+    .mission-section {
+      padding: 6rem 0;
+      background: var(--brown-dark);
+    }
+    .mission-section .section-label { color: var(--gold); }
+    .mission-section .section-title { color: var(--white); }
+    .mission-lead { font-size: 1.15rem; color: rgba(255,255,255,.75); max-width: 720px; margin: 0 auto 4rem; text-align: center; line-height: 1.8; }
+
+    .values-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .value-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-lg); padding: 2rem; text-align: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .value-card:hover { background: rgba(255,255,255,.08); border-color: rgba(218,165,32,.3); }
+    .value-icon {
+      width: 60px; height: 60px; margin: 0 auto 1.25rem;
+      background: rgba(218,165,32,.12); border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+    .value-card h3 { color: var(--white); font-size: 1.1rem; margin-bottom: .75rem; }
+    .value-card p { color: rgba(255,255,255,.55); font-size: .9rem; line-height: 1.7; margin: 0; }
+
+    /* Founder quote full width */
+    .founder-quote {
+      background: var(--cream); padding: 5rem 0; text-align: center;
+    }
+    .quote-body {
+      font-family: Georgia, serif; font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-style: italic; color: var(--text-dark); max-width: 760px;
+      margin: 0 auto 1.5rem; line-height: 1.65;
+      position: relative;
+    }
+    .quote-body::before { content: '\201C'; font-size: 5rem; color: var(--cream-dark); line-height: 0; vertical-align: -.5em; margin-right: .1em; }
+    .quote-body::after  { content: '\201D'; font-size: 5rem; color: var(--cream-dark); line-height: 0; vertical-align: -.5em; margin-left: .1em; }
+    .quote-author {
+      font-family: var(--font-heading); font-size: .8rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--green);
+    }
+    .founder-info {
+      display: inline-flex; align-items: center; gap: 1rem;
+      margin-top: 1.5rem; padding: 1rem 1.5rem;
+      background: var(--white); border-radius: var(--radius-full);
+      box-shadow: var(--shadow-sm);
+    }
+    .founder-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--brown));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading); font-weight: 800; font-size: 1rem;
+      color: var(--white);
+    }
+    .founder-details strong { display: block; font-family: var(--font-heading); font-size: .9rem; font-weight: 700; color: var(--text-dark); }
+    .founder-details span  { font-size: .8rem; color: var(--gray-text); }
+
+    /* Timeline */
+    .timeline-section { padding: 6rem 0; background: var(--gray-light); }
+    .timeline { max-width: 700px; margin: 0 auto; position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+      width: 2px; background: var(--cream-dark);
+    }
+    .timeline-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      background: var(--green); border: 3px solid var(--gray-light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: .85rem; z-index: 1;
+    }
+    .timeline-dot.gold { background: var(--gold); }
+    .timeline-content {
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem; box-shadow: var(--shadow-sm); flex: 1;
+    }
+    .timeline-year {
+      font-family: var(--font-heading); font-size: .7rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: .4rem;
+    }
+    .timeline-content h4 { font-size: 1rem; margin-bottom: .4rem; }
+    .timeline-content p  { font-size: .88rem; color: var(--gray-text); margin: 0; line-height: 1.65; }
+
+    /* Facility / Services */
+    .facility-about { padding: 6rem 0; background: var(--cream); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--white); border-radius: var(--radius-lg); padding: 1.75rem;
+      box-shadow: var(--shadow-sm); text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .service-card-icon {
+      width: 52px; height: 52px; border-radius: var(--radius-md);
+      background: rgba(34,139,34,.1); margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .service-card h4 { font-size: .95rem; margin-bottom: .5rem; }
+    .service-card p  { font-size: .82rem; color: var(--gray-text); margin: 0; line-height: 1.6; }
+
+    /* Press */
+    .press-section { padding: 6rem 0; background: var(--white); }
+    .press-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+    .press-card {
+      border: 1.5px solid var(--cream-dark); border-radius: var(--radius-lg);
+      padding: 1.75rem; transition: box-shadow var(--transition), border-color var(--transition);
+    }
+    .press-card:hover { box-shadow: var(--shadow-md); border-color: var(--gold); }
+    .press-source {
+      font-family: var(--font-heading); font-size: .72rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: .75rem;
+    }
+    .press-card p { font-size: .92rem; color: var(--text-body); font-style: italic; line-height: 1.7; margin-bottom: 1rem; }
+    .press-card a { font-family: var(--font-heading); font-size: .78rem; font-weight: 700; color: var(--green); }
+    .press-card a:hover { text-decoration: underline; }
+
+    .testimonials-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    @media (max-width: 900px) {
+      .origin-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .origin-year-badge { bottom: -1rem; right: .5rem; width: 80px; height: 80px; }
+      .origin-year-badge strong { font-size: 1.3rem; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .press-grid, .testimonials-mini { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="site-header" class="scrolled">
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="index.html" class="nav-logo" aria-label="My Archery Classes home">
+        <div class="nav-logo-icon" aria-hidden="true">🏹</div>
+        <div class="nav-logo-text">My Archery Classes<span>Est. 2005 · Tacoma, WA</span></div>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="instructors.html">Instructors</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
+        <li><a href="contact.html" class="nav-cta">Book a Lesson</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="page-hero" role="banner">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">About Us</span>
+        </nav>
+        <h1>Our Story</h1>
+        <p>Twenty years of building community through archery — one student, one lesson, one bullseye at a time.</p>
+      </div>
+    </div>
+
+    <!-- ORIGIN STORY -->
+    <section class="origin-section" aria-labelledby="origin-heading">
+      <div class="container">
+        <div class="origin-layout">
+          <div class="origin-photo">
+            <div class="origin-photo-main" role="img" aria-label="Photo of the original My Archery Classes range in 2005">
+              <span aria-hidden="true" style="font-size:3rem;opacity:.3;">🏹</span>
+            </div>
+            <div class="origin-year-badge" aria-hidden="true">
+              <strong>2005</strong>
+              <span>Founded</span>
+            </div>
+          </div>
+
+          <div class="origin-text">
+            <span class="section-label" aria-hidden="true">How It All Started</span>
+            <h2 id="origin-heading">Born Out of a Passion for Archery Education</h2>
+            <p>
+              In 2005, Patricia Lane — a lifelong archer who had been shooting competitively since age 12 — opened the doors of what was then a modest 10-lane indoor range on Range Road in Tacoma. She had one goal: to make archery genuinely accessible to everyone, not just the select few who could afford private country club memberships or competition travel.
+            </p>
+            <p>
+              Patricia had spent years frustrated by the lack of quality archery instruction in the Pacific Northwest. Too many facilities treated beginners as afterthoughts, and there was almost nothing for youth or families who wanted to explore the sport together. She set out to change that — from the ground up.
+            </p>
+            <p>
+              What started as a one-person operation offering weekend group classes has grown into a full-service archery education center with three certified instructors, an indoor and outdoor range, equipment rental, bow tuning services, and programs for ages 5 through 80+. The philosophy, however, hasn't changed at all.
+            </p>
+            <a href="#mission" class="btn btn-outline-dark">
+              <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Our Mission &amp; Values
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER QUOTE -->
+    <section class="founder-quote" aria-label="Quote from founder Patricia Lane">
+      <div class="container">
+        <p class="quote-body">
+          The bow doesn't care about your job title, your age, or your past. It only cares about your presence in this moment — and that's exactly what we teach.
+        </p>
+        <div class="founder-info">
+          <div class="founder-avatar" aria-hidden="true">PL</div>
+          <div class="founder-details">
+            <strong>Patricia Lane</strong>
+            <span>Founder · My Archery Classes · Est. 2005</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION & VALUES -->
+    <section class="mission-section" id="mission" aria-labelledby="mission-heading">
+      <div class="container text-center">
+        <span class="section-label" aria-hidden="true">What We Stand For</span>
+        <h2 class="section-title" id="mission-heading">Our Mission &amp; Values</h2>
+        <p class="mission-lead">
+          We believe archery teaches far more than how to hit a target. It builds patience, focus, resilience, and a calm confidence that extends into every part of life. Our mission is to make that experience available to everyone.
+        </p>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon" aria-hidden="true">🎯</div>
+            <h3>Precision in Teaching</h3>
+            <p>We don't rush the fundamentals. Every student gets the technical groundwork they need to progress safely and confidently, no matter their starting point.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon" aria-hidden="true">🌱</div>
+            <h3>Inclusive by Design</h3>
+            <p>Archery is for everyone. We offer adaptive equipment, welcoming programs for all ages, and a facility that's fully wheelchair accessible.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon" aria-hidden="true">🤝</div>
+            <h3>Community First</h3>
+            <p>We're not just a range — we're a community. We celebrate every milestone, support local competition teams, and keep prices accessible to Tacoma families.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon" aria-hidden="true">🔒</div>
+            <h3>Safety Always</h3>
+            <p>Every session starts with a structured safety briefing. Our instructors hold current first-aid certifications and our range follows strict USA Archery safety protocols.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon" aria-hidden="true">📈</div>
+            <h3>Lifelong Growth</h3>
+            <p>Whether you want to shoot for fun or compete nationally, we have programs to keep you challenged and growing at every level of your archery journey.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon" aria-hidden="true">🌲</div>
+            <h3>Respect for the Outdoors</h3>
+            <p>For our hunting programs, we teach ethical, sustainable practices that honour both the sport and the natural environment. Responsibility comes with the draw.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="text-center" style="margin-bottom:3.5rem;">
+          <span class="section-label" aria-hidden="true">Our Journey</span>
+          <h2 id="timeline-heading" class="section-title">20 Years in the Making</h2>
+        </div>
+        <div class="timeline" role="list">
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot gold" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
+            <div class="timeline-content">
+              <p class="timeline-year">2005</p>
+              <h4>Grand Opening</h4>
+              <p>Patricia Lane opens My Archery Classes with a 10-lane indoor range, offering weekend beginner classes. First month: 18 students enrolled.</p>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot" aria-hidden="true"><i class="fa-solid fa-users"></i></div>
+            <div class="timeline-content">
+              <p class="timeline-year">2008</p>
+              <h4>Youth Program Launched</h4>
+              <p>Partnered with three local schools to offer after-school archery programs. The Youth Program becomes our fastest-growing offering within its first semester.</p>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot" aria-hidden="true"><i class="fa-solid fa-tree"></i></div>
+            <div class="timeline-content">
+              <p class="timeline-year">2011</p>
+              <h4>Outdoor Range Opens</h4>
+              <p>Expanded the facility with a 40-yard outdoor range — the only outdoor archery facility within 15 miles of downtown Tacoma. Added field archery and bowhunting programs.</p>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></div>
+            <div class="timeline-content">
+              <p class="timeline-year">2014</p>
+              <h4>Featured in Tacoma News Tribune</h4>
+              <p>Named "Best Local Sports Facility" by the Tacoma News Tribune. Our first student competed in the USA Archery Indoor National Championships.</p>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot" aria-hidden="true"><i class="fa-solid fa-wheelchair"></i></div>
+            <div class="timeline-content">
+              <p class="timeline-year">2017</p>
+              <h4>Adaptive Archery Program</h4>
+              <p>Launched our adaptive archery program following full facility renovations to meet ADA accessibility standards. Carlos Webb joins the team as youth and adaptive specialist.</p>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot gold" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+            <div class="timeline-content">
+              <p class="timeline-year">2018–2022</p>
+              <h4>Championship Years</h4>
+              <p>Instructor Jane Moreno wins the 2018 WA State Recurve Championship. Dana Kim wins back-to-back state bowhunting titles in 2020 and 2022. Three students compete at nationals.</p>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot gold" aria-hidden="true"><i class="fa-solid fa-cake-candles"></i></div>
+            <div class="timeline-content">
+              <p class="timeline-year">2025</p>
+              <h4>20th Anniversary</h4>
+              <p>Celebrating two decades of archery education in Tacoma. Over 500 students trained, 10 active class programs, and a community stronger than ever.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACILITY & SERVICES -->
+    <section class="facility-about" aria-labelledby="facility-about-heading">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label" aria-hidden="true">Our Range</span>
+          <h2 id="facility-about-heading" class="section-title">The Facility &amp; Services</h2>
+          <p class="section-sub">Everything you need in one place — from your first rental bow to advanced bow tuning.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-card-icon" aria-hidden="true">🏢</div>
+            <h4>Indoor Range</h4>
+            <p>10-lane, 20-yard climate-controlled indoor range. Available year-round, 7 days a week during operating hours.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-icon" aria-hidden="true">🌳</div>
+            <h4>Outdoor Range</h4>
+            <p>40-yard outdoor field with multiple target stations. Ideal for field archery, bowhunting practice, and distance work.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-icon" aria-hidden="true">🏹</div>
+            <h4>Equipment Rental</h4>
+            <p>Full rental inventory of recurve and compound bows in all draw weights. All arrows, arm guards, and finger tabs included.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-icon" aria-hidden="true">🔧</div>
+            <h4>Bow Tuning</h4>
+            <p>Professional bow tuning and setup service by our certified instructors. Paper tuning, nock point setting, and arrow spine matching.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-icon" aria-hidden="true">♿</div>
+            <h4>Fully Accessible</h4>
+            <p>Wheelchair-accessible range lanes, parking, restrooms, and waiting area. Adaptive equipment available on request.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-icon" aria-hidden="true">🎯</div>
+            <h4>Target Refresh</h4>
+            <p>Targets maintained and replaced on a regular schedule. All range targets are included in class and open range fees.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-icon" aria-hidden="true">🅿️</div>
+            <h4>Free Parking</h4>
+            <p>Dedicated parking lot with 30 spaces directly adjacent to the facility. Accessible spaces clearly marked near the main entrance.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-icon" aria-hidden="true">☕</div>
+            <h4>Waiting Lounge</h4>
+            <p>Comfortable waiting area with seating, complimentary coffee and tea, and a viewing window overlooking the indoor range.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESS & TESTIMONIALS -->
+    <section class="press-section" aria-labelledby="press-heading">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label" aria-hidden="true">Recognition</span>
+          <h2 id="press-heading" class="section-title">Press &amp; Community</h2>
+          <p class="section-sub">We're proud of what the Tacoma community and local media have said about us over the years.</p>
+        </div>
+
+        <div class="press-grid">
+          <article class="press-card">
+            <p class="press-source">Tacoma News Tribune</p>
+            <p>"My Archery Classes has quietly become one of the most beloved community sports facilities in the South Sound — a place where beginners become athletes and everyone feels welcome."</p>
+            <a href="#" aria-label="Read full article in Tacoma News Tribune">Read the full article →</a>
+          </article>
+          <article class="press-card">
+            <p class="press-source">South Sound Magazine</p>
+            <p>"Best of the South Sound 2023 — Best Local Sports Facility. Patricia Lane's vision of inclusive, accessible archery education has made this center a genuine gem for Tacoma families."</p>
+            <a href="#" aria-label="Read South Sound Magazine feature">Read the feature →</a>
+          </article>
+          <article class="press-card">
+            <p class="press-source">Washington Bowhunters Association</p>
+            <p>"We're proud to recognize My Archery Classes for their exceptional commitment to bowhunter education and ethical hunting practices in the Pacific Northwest."</p>
+            <a href="#" aria-label="Read WBA recognition">Read the recognition →</a>
+          </article>
+        </div>
+
+        <!-- Student testimonials -->
+        <div class="text-center" style="margin:4rem 0 2rem;">
+          <h3 style="font-size:1.4rem;">Student Stories</h3>
+        </div>
+        <div class="testimonials-mini">
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 stars"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+            <p>"I was diagnosed with MS five years ago and worried I'd have to give up active hobbies. Carlos set me up with adaptive equipment and I haven't looked back. This place changed my life."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">RB</div>
+              <div class="author-info"><strong>Robert B.</strong><span>Adaptive program student</span></div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 stars"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+            <p>"Jane's Competition Prep class took me from local tournament results to qualifying for regionals in less than a year. Her coaching is world-class. Worth every penny."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">AL</div>
+              <div class="author-info"><strong>Alex L.</strong><span>Competition student</span></div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 stars"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+            <p>"We booked the birthday party package for my son's 10th birthday. Every kid left beaming. Carlos made it incredibly safe, fun, and memorable. Already booked again for next year."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">TH</div>
+              <div class="author-info"><strong>Tanya H.</strong><span>Birthday party host</span></div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:.75rem;">
+            <div class="nav-logo-icon" aria-hidden="true">🏹</div>
+            <div class="nav-logo-text">My Archery Classes<span>Est. 2005 · Tacoma, WA</span></div>
+          </a>
+          <p>Tacoma's home for archery education — from beginner to champion.</p>
+          <ul class="footer-social" role="list">
+            <li><a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+            <li><a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <nav aria-label="Quick links"><div class="footer-col"><h4>Quick Links</h4><ul class="footer-links" role="list"><li><a href="index.html">Home</a></li><li><a href="classes.html">Classes</a></li><li><a href="instructors.html">Instructors</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div></nav>
+        <nav aria-label="About sections"><div class="footer-col"><h4>About</h4><ul class="footer-links" role="list"><li><a href="#mission">Mission &amp; Values</a></li><li><a href="#timeline">Our History</a></li><li><a href="#facility-about-heading">Facility</a></li><li><a href="#press-heading">Press</a></li></ul></div></nav>
+        <div class="footer-col"><h4>Visit Us</h4><ul class="footer-links" role="list"><li style="color:rgba(255,255,255,.6);font-size:.88rem;">123 Range Road<br>Tacoma, WA 98401</li><li><a href="tel:+12535550198"><i class="fa-solid fa-phone" style="width:14px;color:var(--gold);margin-right:6px;" aria-hidden="true"></i>(253) 555-0198</a></li><li><a href="mailto:info@myarcheryclasses.com"><i class="fa-solid fa-envelope" style="width:14px;color:var(--gold);margin-right:6px;" aria-hidden="true"></i>info@myarcheryclasses.com</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 My Archery Classes. All rights reserved.</p>
+        <div style="display:flex;gap:1.5rem;"><a href="#">Privacy Policy</a><a href="#">Accessibility</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }));
+  </script>
+</body>
+</html>

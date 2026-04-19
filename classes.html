@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="My Archery Classes — Browse all group classes, private lessons, youth programs, and family sessions. View schedules, pricing, and book your spot today." />
+  <title>Classes &amp; Programs | My Archery Classes</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏹</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- Page-specific styles ---- */
+    .page-hero {
+      background: linear-gradient(135deg, var(--brown-dark) 0%, var(--green-dark) 100%);
+      padding: 9rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px);
+    }
+    .page-hero-inner { position: relative; z-index: 1; }
+    .page-hero h1 { color: var(--white); margin-bottom: 0.75rem; }
+    .page-hero p  { color: rgba(255,255,255,0.7); font-size: 1.05rem; max-width: 560px; }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-heading); font-size: 0.78rem; font-weight: 600;
+      color: rgba(255,255,255,0.5); margin-bottom: 1.25rem;
+    }
+    .breadcrumb a { color: var(--gold); transition: opacity .2s; }
+    .breadcrumb a:hover { opacity: 0.8; }
+    .breadcrumb i { font-size: 0.6rem; }
+
+    /* Tabbed filter */
+    .filter-nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--cream-dark);
+      position: sticky; top: 64px; z-index: 100;
+    }
+    .filter-nav-inner {
+      display: flex; gap: 0; overflow-x: auto; scrollbar-width: none;
+    }
+    .filter-nav-inner::-webkit-scrollbar { display: none; }
+    .filter-tab {
+      font-family: var(--font-heading); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.04em; color: var(--gray-text);
+      padding: 1rem 1.5rem; border: none; background: none;
+      border-bottom: 3px solid transparent; margin-bottom: -2px;
+      cursor: pointer; white-space: nowrap; transition: all var(--transition);
+    }
+    .filter-tab:hover { color: var(--green); }
+    .filter-tab.active { color: var(--green); border-bottom-color: var(--green); }
+
+    /* Schedule table */
+    .schedule-table {
+      width: 100%; border-collapse: collapse;
+      background: var(--white); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .schedule-table thead { background: var(--brown-dark); }
+    .schedule-table th {
+      font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold);
+      padding: 1rem 1.25rem; text-align: left;
+    }
+    .schedule-table tbody tr {
+      border-bottom: 1px solid var(--cream-dark);
+      transition: background var(--transition);
+    }
+    .schedule-table tbody tr:last-child { border-bottom: none; }
+    .schedule-table tbody tr:hover { background: var(--gray-light); }
+    .schedule-table td {
+      padding: 1rem 1.25rem; font-size: 0.9rem; color: var(--text-body);
+      vertical-align: middle;
+    }
+    .schedule-table td:first-child { font-weight: 600; color: var(--text-dark); }
+    .level-badge {
+      display: inline-block;
+      font-family: var(--font-heading); font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.2rem 0.6rem; border-radius: var(--radius-full);
+    }
+    .level-beginner  { background: rgba(34,139,34,0.1); color: var(--green-dark); }
+    .level-intermediate { background: rgba(218,165,32,0.15); color: var(--gold-dark); }
+    .level-advanced  { background: rgba(92,64,51,0.12); color: var(--brown-mid); }
+    .level-all       { background: rgba(34,139,34,0.08); color: var(--green); }
+
+    .price-strong { font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem; color: var(--green); }
+
+    /* Program detail cards */
+    .program-section { padding: 5rem 0; }
+    .program-section + .program-section { padding-top: 0; }
+    .program-header {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;
+    }
+    .program-icon-lg {
+      width: 56px; height: 56px; border-radius: var(--radius-md);
+      background: rgba(34,139,34,0.1);
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+    }
+    .program-header h2 { margin: 0; font-size: 1.8rem; }
+    .program-header p  { margin: 0; color: var(--gray-text); font-size: 0.9rem; }
+
+    .detail-grid {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; align-items: start;
+    }
+    .detail-list { display: flex; flex-direction: column; gap: 1rem; }
+    .detail-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem; background: var(--white); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-item i { color: var(--green); font-size: 1rem; margin-top: 3px; width: 18px; flex-shrink: 0; }
+    .detail-item strong { display: block; font-size: 0.9rem; color: var(--text-dark); margin-bottom: 2px; }
+    .detail-item span { font-size: 0.84rem; color: var(--gray-text); }
+
+    .booking-card {
+      background: var(--brown-dark); border-radius: var(--radius-xl);
+      padding: 2rem; color: white; position: sticky; top: 130px;
+    }
+    .booking-card h3 { color: var(--gold); margin-bottom: 0.5rem; font-size: 1.1rem; }
+    .booking-card p  { color: rgba(255,255,255,0.7); font-size: 0.88rem; margin-bottom: 1.5rem; }
+    .price-display { margin-bottom: 1.5rem; }
+    .price-display strong {
+      font-family: var(--font-heading); font-size: 2.4rem; font-weight: 800; color: var(--gold);
+    }
+    .price-display span { font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+    .booking-card .btn { width: 100%; justify-content: center; margin-bottom: 0.75rem; }
+    .booking-card .btn + .btn { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: white; }
+    .booking-card .btn + .btn:hover { background: rgba(255,255,255,0.15); }
+
+    .divider { border: none; border-top: 2px solid var(--cream-dark); margin: 0; }
+
+    /* Private lesson layout */
+    .private-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .private-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 2rem; box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--green);
+    }
+    .private-card.featured { border-top-color: var(--gold); }
+    .private-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .private-card > p { font-size: 0.88rem; color: var(--gray-text); margin-bottom: 1.5rem; }
+    .private-includes { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.75rem; }
+    .private-includes li {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.88rem; color: var(--text-body);
+    }
+    .private-includes li i { color: var(--green); font-size: 0.8rem; }
+
+    /* FAQ */
+    .faq-section { padding: 5rem 0; background: var(--gray-light); }
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+    details {
+      background: var(--white); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    summary {
+      font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700;
+      color: var(--text-dark); padding: 1.25rem 1.5rem;
+      cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '\002B'; font-size: 1.2rem; color: var(--green);
+      flex-shrink: 0; transition: transform var(--transition);
+    }
+    details[open] summary::after { content: '\2212'; }
+    details > p {
+      padding: 0 1.5rem 1.25rem; font-size: 0.9rem;
+      color: var(--gray-text); line-height: 1.75;
+    }
+
+    @media (max-width: 800px) {
+      .detail-grid, .private-split { grid-template-columns: 1fr; }
+      .booking-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="site-header" class="scrolled">
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="index.html" class="nav-logo" aria-label="My Archery Classes home">
+        <div class="nav-logo-icon" aria-hidden="true">🏹</div>
+        <div class="nav-logo-text">My Archery Classes<span>Est. 2005 · Tacoma, WA</span></div>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="classes.html" class="active" aria-current="page">Classes</a></li>
+        <li><a href="instructors.html">Instructors</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="nav-cta">Book a Lesson</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero" role="banner">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">Classes &amp; Programs</span>
+        </nav>
+        <h1>Classes &amp; Programs</h1>
+        <p>Everything from your very first shot to competition-ready training — find the program that fits your life and your goals.</p>
+      </div>
+    </div>
+
+    <!-- STICKY FILTER NAV -->
+    <nav class="filter-nav" aria-label="Jump to program type">
+      <div class="container filter-nav-inner">
+        <button class="filter-tab active" data-target="group">Group Classes</button>
+        <button class="filter-tab" data-target="private">Private Lessons</button>
+        <button class="filter-tab" data-target="youth">Youth Program</button>
+        <button class="filter-tab" data-target="family">Family Sessions</button>
+        <button class="filter-tab" data-target="faq">FAQ</button>
+      </div>
+    </nav>
+
+
+    <!-- ======================== GROUP CLASSES ======================== -->
+    <section class="program-section" id="group" aria-labelledby="group-heading">
+      <div class="container">
+        <div class="program-header">
+          <div class="program-icon-lg" aria-hidden="true">🎯</div>
+          <div>
+            <h2 id="group-heading">Group Classes</h2>
+            <p>Structured, instructor-led sessions — great for meeting other archers and building skills in a social environment.</p>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <div style="overflow-x:auto; margin-bottom:2rem;">
+              <table class="schedule-table" aria-label="Group class schedule">
+                <thead>
+                  <tr>
+                    <th scope="col">Class Name</th>
+                    <th scope="col">Day</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Level</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Price</th>
+                    <th scope="col"><span class="sr-only">Action</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Intro to Archery</td>
+                    <td>Saturday</td>
+                    <td>9:00–11:00am</td>
+                    <td>2 hrs</td>
+                    <td><span class="level-badge level-beginner">Beginner</span></td>
+                    <td>10+</td>
+                    <td><span class="price-strong">$45</span></td>
+                    <td><a href="contact.html" class="btn btn-outline-dark" style="padding:.4rem 1rem;font-size:.75rem;">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td>Intermediate Form</td>
+                    <td>Wednesday</td>
+                    <td>6:00–8:00pm</td>
+                    <td>2 hrs</td>
+                    <td><span class="level-badge level-intermediate">Intermediate</span></td>
+                    <td>14+</td>
+                    <td><span class="price-strong">$50</span></td>
+                    <td><a href="contact.html" class="btn btn-outline-dark" style="padding:.4rem 1rem;font-size:.75rem;">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td>Competition Prep</td>
+                    <td>Friday</td>
+                    <td>5:00–7:30pm</td>
+                    <td>2.5 hrs</td>
+                    <td><span class="level-badge level-advanced">Advanced</span></td>
+                    <td>16+</td>
+                    <td><span class="price-strong">$55</span></td>
+                    <td><a href="contact.html" class="btn btn-outline-dark" style="padding:.4rem 1rem;font-size:.75rem;">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td>Bowhunting Fundamentals</td>
+                    <td>Sunday</td>
+                    <td>8:00–10:30am</td>
+                    <td>2.5 hrs</td>
+                    <td><span class="level-badge level-intermediate">Intermediate</span></td>
+                    <td>16+</td>
+                    <td><span class="price-strong">$55</span></td>
+                    <td><a href="contact.html" class="btn btn-outline-dark" style="padding:.4rem 1rem;font-size:.75rem;">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td>Open Range Practice</td>
+                    <td>Mon / Thurs</td>
+                    <td>5:00–7:00pm</td>
+                    <td>2 hrs</td>
+                    <td><span class="level-badge level-all">All Levels</span></td>
+                    <td>12+</td>
+                    <td><span class="price-strong">$20</span></td>
+                    <td><a href="contact.html" class="btn btn-outline-dark" style="padding:.4rem 1rem;font-size:.75rem;">Book</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="detail-list">
+              <div class="detail-item">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                <div><strong>Class size</strong><span>6–10 students per session. Small groups ensure personal attention from the instructor.</span></div>
+              </div>
+              <div class="detail-item">
+                <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+                <div><strong>What to bring</strong><span>Nothing — all bows, arrows, and safety equipment are provided. Just wear comfortable, close-toed shoes.</span></div>
+              </div>
+              <div class="detail-item">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                <div><strong>Cancellation policy</strong><span>Cancel up to 24 hours before class for a full credit. Same-day cancellations are non-refundable.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <h3>Ready to Join?</h3>
+            <p>Classes fill up fast — especially weekends. Reserve your spot today.</p>
+            <div class="price-display">
+              <strong>$45</strong><span> / session</span><br>
+              <span style="font-size:.8rem;">Starting from</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Reserve Your Spot</a>
+            <a href="contact.html" class="btn btn-outline">Ask a Question</a>
+            <p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-top:1rem;text-align:center;">No experience required for Intro class</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ======================== PRIVATE LESSONS ======================== -->
+    <section class="program-section" id="private" aria-labelledby="private-heading">
+      <div class="container">
+        <div class="program-header">
+          <div class="program-icon-lg" aria-hidden="true">👤</div>
+          <div>
+            <h2 id="private-heading">Private &amp; Semi-Private Lessons</h2>
+            <p>Personalized, one-on-one coaching tailored to your exact goals and schedule.</p>
+          </div>
+        </div>
+
+        <div class="private-split">
+          <!-- 1-on-1 -->
+          <article class="private-card">
+            <h3>1-on-1 Private Lesson</h3>
+            <p>Dedicated 60-minute session with your chosen instructor — the fastest way to improve.</p>
+            <div class="price-display" style="margin-bottom:1.25rem;">
+              <strong style="font-family:var(--font-heading);font-size:2rem;font-weight:800;color:var(--green);">$80</strong>
+              <span style="color:var(--gray-text);"> / 60-min session</span>
+            </div>
+            <ul class="private-includes" aria-label="What's included">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Choose your instructor</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Flexible scheduling — book online</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Personalized drill program</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> All equipment provided</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Video analysis available on request</li>
+            </ul>
+            <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i> Book a Private Lesson
+            </a>
+          </article>
+
+          <!-- Semi-private -->
+          <article class="private-card featured">
+            <h3>Semi-Private Lesson <span style="font-size:.7rem;font-family:var(--font-heading);color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;"> Best Value</span></h3>
+            <p>Share the session with 1–2 friends or family members. Great savings with still-personalized coaching.</p>
+            <div class="price-display" style="margin-bottom:1.25rem;">
+              <strong style="font-family:var(--font-heading);font-size:2rem;font-weight:800;color:var(--green);">$55</strong>
+              <span style="color:var(--gray-text);"> / person · 60-min session</span>
+            </div>
+            <ul class="private-includes" aria-label="What's included">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> 2–3 students per session</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Great for friends &amp; couples</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Flexible scheduling</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> All equipment provided</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Group discount applied automatically</li>
+            </ul>
+            <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;background:var(--gold);border-color:var(--gold);color:var(--brown-dark);">
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i> Book a Semi-Private Lesson
+            </a>
+          </article>
+        </div>
+
+        <div style="margin-top:2rem;padding:1.5rem 2rem;background:rgba(34,139,34,0.06);border-radius:var(--radius-lg);border-left:4px solid var(--green);">
+          <p style="margin:0;font-size:.9rem;color:var(--text-body);">
+            <strong style="color:var(--green);">Instructor Availability:</strong>
+            Jane is available Mon/Wed/Fri afternoons and Saturday mornings. Carlos takes Tues/Thurs and Saturday afternoons. Dana is available Mon/Wed evenings and Sunday mornings.
+            <a href="contact.html" style="color:var(--green);font-weight:600;"> Check live availability →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ======================== YOUTH ======================== -->
+    <section class="program-section" id="youth" aria-labelledby="youth-heading" style="background:var(--gray-light);">
+      <div class="container">
+        <div class="program-header">
+          <div class="program-icon-lg" aria-hidden="true">🧒</div>
+          <div>
+            <h2 id="youth-heading">Youth Program</h2>
+            <p>Purpose-built for young archers ages 7–14. Safe, fun, and genuinely exciting every session.</p>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <div class="classes-grid" style="grid-template-columns:1fr 1fr;margin-bottom:2rem;">
+              <article class="class-card">
+                <div class="class-card-header">
+                  <div class="class-icon" aria-hidden="true">🌱</div>
+                  <span class="class-badge">Ages 7–10</span>
+                </div>
+                <div class="class-card-body">
+                  <h3>Junior Archers</h3>
+                  <p>Introduction to archery with age-appropriate equipment, games, and safety training.</p>
+                  <dl class="class-meta">
+                    <div class="meta-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i><div><dt class="sr-only">Day</dt><dd>Tuesdays</dd></div></div>
+                    <div class="meta-item"><i class="fa-regular fa-clock" aria-hidden="true"></i><div><dt class="sr-only">Time</dt><dd>4:00–5:00pm</dd></div></div>
+                    <div class="meta-item"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><div><dt class="sr-only">Duration</dt><dd>1 hour</dd></div></div>
+                    <div class="meta-item"><i class="fa-solid fa-users" aria-hidden="true"></i><div><dt class="sr-only">Age</dt><dd>Ages 7–10</dd></div></div>
+                  </dl>
+                  <div class="class-price"><strong>$30</strong><span>/ session</span></div>
+                  <a href="contact.html" class="btn btn-outline-dark">Enroll</a>
+                </div>
+              </article>
+
+              <article class="class-card">
+                <div class="class-card-header">
+                  <div class="class-icon" aria-hidden="true">🏆</div>
+                  <span class="class-badge">Ages 11–14</span>
+                </div>
+                <div class="class-card-body">
+                  <h3>Youth Advancement</h3>
+                  <p>Skill building, form refinement, and intro to scoring for older youth archers.</p>
+                  <dl class="class-meta">
+                    <div class="meta-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i><div><dt class="sr-only">Day</dt><dd>Thursdays</dd></div></div>
+                    <div class="meta-item"><i class="fa-regular fa-clock" aria-hidden="true"></i><div><dt class="sr-only">Time</dt><dd>4:30–6:00pm</dd></div></div>
+                    <div class="meta-item"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><div><dt class="sr-only">Duration</dt><dd>1.5 hours</dd></div></div>
+                    <div class="meta-item"><i class="fa-solid fa-users" aria-hidden="true"></i><div><dt class="sr-only">Age</dt><dd>Ages 11–14</dd></div></div>
+                  </dl>
+                  <div class="class-price"><strong>$35</strong><span>/ session</span></div>
+                  <a href="contact.html" class="btn btn-outline-dark">Enroll</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="detail-list">
+              <div class="detail-item">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <div><strong>Safety first</strong><span>All youth sessions begin with a structured safety briefing. Arm guards and finger tabs provided for every student.</span></div>
+              </div>
+              <div class="detail-item">
+                <i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i>
+                <div><strong>Instructor ratio</strong><span>Maximum 1 instructor per 6 youth students to ensure every child gets proper attention and guidance.</span></div>
+              </div>
+              <div class="detail-item">
+                <i class="fa-solid fa-wheelchair" aria-hidden="true"></i>
+                <div><strong>Adaptive options</strong><span>We offer adaptive equipment and modified instruction for youth with physical disabilities. Contact us to discuss specific needs.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <h3>Enroll Your Child</h3>
+            <p>Youth classes are our most popular — spots fill 2–3 weeks in advance during school terms.</p>
+            <div class="price-display">
+              <strong>$30</strong><span> / session</span><br>
+              <span style="font-size:.8rem;">Starting from</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-child" aria-hidden="true"></i> Enroll Now</a>
+            <a href="contact.html" class="btn btn-outline">Ask About Youth Programs</a>
+            <p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-top:1rem;text-align:center;">Parent/guardian must be present for first session</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ======================== FAMILY ======================== -->
+    <section class="program-section" id="family" aria-labelledby="family-heading">
+      <div class="container">
+        <div class="program-header">
+          <div class="program-icon-lg" aria-hidden="true">👨‍👩‍👧</div>
+          <div>
+            <h2 id="family-heading">Family Sessions</h2>
+            <p>Shoot together. Laugh together. Grow together. No experience needed — just show up and have fun.</p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+          <article class="class-card">
+            <div class="class-card-header">
+              <div class="class-icon" aria-hidden="true">🌅</div>
+              <span class="class-badge">Weekend</span>
+            </div>
+            <div class="class-card-body">
+              <h3>Family Range Session</h3>
+              <p>Open range time for up to 4 family members with instructor supervision and guidance.</p>
+              <dl class="class-meta">
+                <div class="meta-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i><div><dt class="sr-only">Day</dt><dd>Saturday</dd></div></div>
+                <div class="meta-item"><i class="fa-regular fa-clock" aria-hidden="true"></i><div><dt class="sr-only">Time</dt><dd>1:00–2:30pm</dd></div></div>
+                <div class="meta-item"><i class="fa-solid fa-users" aria-hidden="true"></i><div><dt class="sr-only">Age</dt><dd>Ages 5+ w/ adult</dd></div></div>
+                <div class="meta-item"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><div><dt class="sr-only">Duration</dt><dd>1.5 hours</dd></div></div>
+              </dl>
+              <div class="class-price"><strong>$60</strong><span>/ family (up to 4)</span></div>
+              <a href="contact.html" class="btn btn-outline-dark">Book a Session</a>
+            </div>
+          </article>
+
+          <article class="class-card">
+            <div class="class-card-header">
+              <div class="class-icon" aria-hidden="true">🎂</div>
+              <span class="class-badge">Celebration</span>
+            </div>
+            <div class="class-card-body">
+              <h3>Birthday Party Package</h3>
+              <p>Make their day unforgettable! Includes dedicated range time, instructor, and equipment for the whole group.</p>
+              <dl class="class-meta">
+                <div class="meta-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i><div><dt class="sr-only">Scheduling</dt><dd>By appointment</dd></div></div>
+                <div class="meta-item"><i class="fa-solid fa-users" aria-hidden="true"></i><div><dt class="sr-only">Group size</dt><dd>Up to 10 kids</dd></div></div>
+                <div class="meta-item"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><div><dt class="sr-only">Duration</dt><dd>2 hours</dd></div></div>
+                <div class="meta-item"><i class="fa-solid fa-child" aria-hidden="true"></i><div><dt class="sr-only">Age</dt><dd>Ages 7+</dd></div></div>
+              </dl>
+              <div class="class-price"><strong>$180</strong><span>/ group (up to 10)</span></div>
+              <a href="contact.html" class="btn btn-outline-dark">Inquire Now</a>
+            </div>
+          </article>
+
+          <article class="class-card">
+            <div class="class-card-header">
+              <div class="class-icon" aria-hidden="true">🎁</div>
+              <span class="class-badge">Gift</span>
+            </div>
+            <div class="class-card-body">
+              <h3>Gift Vouchers</h3>
+              <p>Give the gift of archery — available for any class or private lesson. Valid for 12 months from purchase.</p>
+              <dl class="class-meta">
+                <div class="meta-item"><i class="fa-solid fa-tag" aria-hidden="true"></i><div><dt class="sr-only">Amounts</dt><dd>Any amount</dd></div></div>
+                <div class="meta-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i><div><dt class="sr-only">Validity</dt><dd>12 months</dd></div></div>
+                <div class="meta-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><div><dt class="sr-only">Delivery</dt><dd>Email or print</dd></div></div>
+                <div class="meta-item"><i class="fa-solid fa-users" aria-hidden="true"></i><div><dt class="sr-only">For</dt><dd>Any class type</dd></div></div>
+              </dl>
+              <div class="class-price"><strong>$45+</strong><span>/ voucher</span></div>
+              <a href="contact.html" class="btn btn-primary">Buy a Gift Voucher</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== FAQ ======================== -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-label" aria-hidden="true">Common Questions</span>
+          <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-sub">Everything you need to know before your first session.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Do I need my own equipment?</summary>
+            <p>Not at all. All bows, arrows, arm guards, and finger tabs are included in every class and lesson fee. If you have your own equipment you're welcome to bring it — just let your instructor know beforehand.</p>
+          </details>
+          <details>
+            <summary>What should I wear?</summary>
+            <p>Wear comfortable, close-toed shoes and form-fitting clothing (especially on your bow arm — loose sleeves can catch the string). Avoid dangling jewelry or accessories. That's it!</p>
+          </details>
+          <details>
+            <summary>What's the minimum age for classes?</summary>
+            <p>Our youngest classes start at age 5 (Family Sessions with an adult). Our standalone Youth Program begins at age 7. Group classes for independent students start at age 10. There's no upper age limit — we have students in their 70s!</p>
+          </details>
+          <details>
+            <summary>Can someone with a disability participate?</summary>
+            <p>Absolutely. Our facility is fully wheelchair accessible and we offer adaptive equipment for archers with physical disabilities. Please contact us in advance so we can prepare the right setup for you.</p>
+          </details>
+          <details>
+            <summary>How do I book a private lesson with a specific instructor?</summary>
+            <p>Use the contact form or call us at (253) 555-0198. Tell us which instructor you'd like, your preferred days and times, and we'll match you with the first available slot. You can also see instructor bios and specialties on our Instructors page.</p>
+          </details>
+          <details>
+            <summary>What is your cancellation policy?</summary>
+            <p>Cancel at least 24 hours before your session for a full credit toward a future booking. Cancellations within 24 hours are non-refundable, but we'll always try to reschedule if there's an emergency — just call us.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:.75rem;">
+            <div class="nav-logo-icon" aria-hidden="true">🏹</div>
+            <div class="nav-logo-text">My Archery Classes<span>Est. 2005 · Tacoma, WA</span></div>
+          </a>
+          <p>Tacoma's home for archery education — from beginner to champion.</p>
+          <ul class="footer-social" role="list">
+            <li><a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+            <li><a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <nav aria-label="Quick links"><div class="footer-col"><h4>Quick Links</h4><ul class="footer-links" role="list"><li><a href="index.html">Home</a></li><li><a href="classes.html">Classes</a></li><li><a href="instructors.html">Instructors</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div></nav>
+        <nav aria-label="Programs"><div class="footer-col"><h4>Programs</h4><ul class="footer-links" role="list"><li><a href="#group">Group Classes</a></li><li><a href="#private">Private Lessons</a></li><li><a href="#youth">Youth Program</a></li><li><a href="#family">Family Sessions</a></li></ul></div></nav>
+        <div class="footer-col"><h4>Visit Us</h4><ul class="footer-links" role="list"><li style="color:rgba(255,255,255,.6);font-size:.88rem;">123 Range Road<br>Tacoma, WA 98401</li><li><a href="tel:+12535550198"><i class="fa-solid fa-phone" style="width:14px;color:var(--gold);margin-right:6px;" aria-hidden="true"></i>(253) 555-0198</a></li><li><a href="mailto:info@myarcheryclasses.com"><i class="fa-solid fa-envelope" style="width:14px;color:var(--gold);margin-right:6px;" aria-hidden="true"></i>info@myarcheryclasses.com</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 My Archery Classes. All rights reserved.</p>
+        <div style="display:flex;gap:1.5rem;"><a href="#">Privacy Policy</a><a href="#">Accessibility</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }));
+
+    // Filter tab smooth scroll
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
